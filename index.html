@@ -345,12 +345,11 @@ h1,h2,h3,p,.mut,.cb,.hrow>div{overflow-wrap:break-word}
  .hero .row{justify-content:center}
  .hero .hrow{margin-top:18px;padding-top:16px}
 }
-/* tablet e computador: banner inteiro e sem efeitos, conteúdo abaixo */
+/* tablet e computador: layout antigo, banner inteiro atrás do texto, sem efeitos */
 @media(min-width:601px) and (min-height:501px),(min-width:951px){
- .hero{max-width:min(100% - 36px,1599px,max(600px,calc((100vh - 110px)*1599/899)));margin:14px auto;padding:0;background:#12060a}
+ .hero{background:#12060a;aspect-ratio:1599/899;min-height:min-content}
  .hero::before{display:none}
- .hero .hb{position:static;display:block;width:100%;height:auto;opacity:1;filter:none;-webkit-mask-image:none;mask-image:none}
- .hero>.wrap{padding:32px}
+ .hero .hb{display:block;top:0;left:0;right:auto;width:100%;height:auto;opacity:1;filter:none;-webkit-mask-image:none;mask-image:none}
 }
 </style>
 </head>
