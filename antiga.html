@@ -365,13 +365,14 @@ h1,h2,h3,p,.mut,.cb,.hrow>div{overflow-wrap:break-word}
 /* personagem em destaque: só tablet e computador */
 .hero .hc{display:none}
 @media(min-width:601px) and (min-height:501px),(min-width:951px){
- .hero .hc{display:block;position:relative;height:0;pointer-events:none;--h:clamp(340px,47vw,560px)}
+ .hero{--h:clamp(340px,47vw,560px)}
+ .hero .hc{display:block;position:relative;height:0;pointer-events:none}
  .hero .hc::after{content:"";position:absolute;right:calc(var(--h) * .06);bottom:-9px;width:calc(var(--h) * .68);height:20px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent)}
  .hero .hc img{position:absolute;z-index:1;right:clamp(0px,3vw,48px);bottom:0;height:var(--h);width:auto;max-width:none;filter:drop-shadow(0 16px 22px rgba(0,0,0,.6));animation:hcf 5s ease-in-out infinite alternate}
  .hero p{max-width:min(620px,calc(100% - clamp(250px,39vw,500px)))}
  .hero .hb{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 45%,transparent 74%);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 45%,transparent 74%)}
 }
-@media(min-width:1021px) and (max-height:760px){.hero .hc{--h:450px}}
+@media(min-width:1021px) and (max-height:760px){.hero{--h:450px}}
 .hero h1,.hero p,.hero .row{position:relative;z-index:2}
 @keyframes hcf{to{transform:translateY(-10px)}}
 @media(prefers-reduced-motion:reduce){.hero .hc img{animation:none}}
@@ -386,6 +387,19 @@ h1,h2,h3,p,.mut,.cb,.hrow>div{overflow-wrap:break-word}
 @media(min-width:601px) and (min-height:501px),(min-width:951px){
  .hero .hb{display:none}
  .hero{background:linear-gradient(135deg,#43080f 0%,#1a0508 45%,#0b0304 100%)}
+}
+/* correção: o herói reserva a altura do personagem (nunca mais cortado em cima) */
+@media(min-width:601px) and (min-height:501px),(min-width:951px){
+ .hero>.wrap{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr auto;align-content:start}
+ .hero>.wrap>*{grid-column:1}
+ .hero>.wrap>.hl{grid-row:1;justify-self:start}
+ .hero>.wrap>.tag{grid-row:2;justify-self:start}
+ .hero>.wrap>h1{grid-row:3}
+ .hero>.wrap>p{grid-row:4}
+ .hero>.wrap>.row{grid-row:5;align-self:start}
+ .hero>.wrap>p,.hero>.wrap>.row{max-width:min(620px,calc(100% - var(--h) * .882 - clamp(0px,3vw,48px) - 14px))}
+ .hero>.wrap>.hc{grid-row:1/6;grid-column:1;height:auto;min-height:calc(var(--h) + 12px)}
+ .hero>.wrap>.hrow{grid-row:6}
 }
 </style>
 </head>
