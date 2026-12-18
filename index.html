@@ -423,8 +423,52 @@ h1,h2,h3,p,.mut,.cb,.hrow>div{overflow-wrap:break-word}
 .cta .eyebrow::after,.hero .eyebrow[style*=center]::after{margin-left:auto;margin-right:auto}
 #investidores .invcta h3::first-letter{font-size:1.25em}
 </style>
-<style>@media(min-width:1021px) and (max-width:1150px){nav.m{gap:9px;font-size:13px}}</style></head>
+<style>@media(min-width:1021px) and (max-width:1150px){nav.m{gap:9px;font-size:13px}}</style><style id="skel-css">
+#skel{position:fixed;inset:0;z-index:9999;background:var(--bg,#0a0305);overflow:hidden;opacity:1;transition:opacity .45s ease,visibility .45s;padding-top:env(safe-area-inset-top,0px)}
+#skel.out{opacity:0;visibility:hidden;pointer-events:none}
+html.ltda #skel{display:none!important}
+#skel .sk{position:relative;overflow:hidden;background:#241012;border-radius:12px}
+#skel .sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);animation:skm 1.4s ease-in-out infinite}
+@keyframes skm{to{transform:translateX(100%)}}
+#skel .skw{max-width:1120px;margin:0 auto;padding:0 20px}
+#skel .skh{height:62px;border-bottom:1px solid var(--line,#3d1b1d);display:flex;align-items:center;justify-content:space-between;background:rgba(10,3,5,.85)}
+#skel .skh .l{display:flex;align-items:center;gap:10px}
+#skel .skh .n{display:flex;gap:14px}
+#skel .hero-sk{margin:14px;border-radius:26px;padding:56px 0 34px;background:radial-gradient(circle at 80% 0,#c4161f55,transparent 55%),#12060a;border:1px solid var(--line,#3d1b1d)}
+#skel .grid-sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:26px}
+#skel .card-sk{border:1px solid var(--line,#3d1b1d);border-radius:20px;overflow:hidden;background:#160a0c}
+#skel .card-sk .b{padding:18px;display:grid;gap:10px}
+@media(max-width:900px){#skel .skh .n{display:none}}
+@media(max-width:600px){#skel .grid-sk .card-sk:nth-child(n+3){display:none}}
+@media(prefers-reduced-motion:reduce){#skel .sk::after{animation:none;display:none}#skel{transition:none}}
+</style>
+</head>
 <body>
+<div id="skel" role="status" aria-live="polite" aria-label="Carregando">
+ <div class="skh"><div class="skw" style="display:flex;align-items:center;justify-content:space-between;width:100%">
+  <div class="l"><div class="sk" style="width:34px;height:34px;border-radius:10px"></div><div class="sk" style="width:110px;height:18px"></div></div>
+  <div class="n"><div class="sk" style="width:60px;height:14px"></div><div class="sk" style="width:80px;height:14px"></div><div class="sk" style="width:60px;height:14px"></div><div class="sk" style="width:70px;height:14px"></div></div>
+  <div class="sk" style="width:96px;height:34px;border-radius:999px"></div>
+ </div></div>
+ <div class="hero-sk"><div class="skw">
+  <div class="sk" style="width:110px;height:110px;border-radius:28px;margin-bottom:22px"></div>
+  <div class="sk" style="width:150px;height:26px;border-radius:999px;margin-bottom:16px"></div>
+  <div class="sk" style="width:min(420px,80%);height:clamp(40px,9vw,72px);margin-bottom:18px"></div>
+  <div class="sk" style="width:min(520px,95%);height:14px;margin-bottom:10px"></div>
+  <div class="sk" style="width:min(380px,70%);height:14px;margin-bottom:26px"></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap"><div class="sk" style="width:190px;height:44px;border-radius:999px"></div><div class="sk" style="width:190px;height:44px;border-radius:999px"></div></div>
+ </div></div>
+ <div class="skw" style="padding-top:26px">
+  <div class="sk" style="width:120px;height:12px;margin-bottom:12px"></div>
+  <div class="sk" style="width:min(340px,70%);height:28px"></div>
+  <div class="grid-sk">
+   <div class="card-sk"><div class="sk" style="aspect-ratio:4/3;border-radius:0"></div><div class="b"><div class="sk" style="width:60%;height:18px"></div><div class="sk" style="width:90%;height:12px"></div></div></div>
+   <div class="card-sk"><div class="sk" style="aspect-ratio:4/3;border-radius:0"></div><div class="b"><div class="sk" style="width:60%;height:18px"></div><div class="sk" style="width:90%;height:12px"></div></div></div>
+   <div class="card-sk"><div class="sk" style="aspect-ratio:4/3;border-radius:0"></div><div class="b"><div class="sk" style="width:60%;height:18px"></div><div class="sk" style="width:90%;height:12px"></div></div></div>
+  </div>
+ </div>
+</div>
+<noscript><style>#skel{display:none!important}</style></noscript>
 <div class="scrim" id="sc"></div>
 <header>
  <div class="wrap hw"><div class="nav">
@@ -955,5 +999,11 @@ document.addEventListener("keydown",function(e){if(i<0)return;if(e.key==="ArrowR
 m.addEventListener("touchstart",function(e){x=e.touches[0].clientX},{passive:true});
 m.addEventListener("touchend",function(e){var d=e.changedTouches[0].clientX-x;if(i>=0&&d<-50&&i<S.length-1)next();if(i>=0&&d>50)back()});
 show()})();</script>
+<script>
+(function(){var s=document.getElementById("skel");if(!s)return;var t0=Date.now(),done=false;
+function hide(){if(done)return;done=true;var w=Math.max(0,1600-(Date.now()-t0));setTimeout(function(){s.classList.add("out");setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},600)},w)}
+if(document.readyState==="complete")hide();else window.addEventListener("load",hide);
+setTimeout(hide,8000)})();
+</script>
 </body>
 </html>
